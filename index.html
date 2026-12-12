@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cobbleverse Brasil • Catálogo de Skins</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN / CADASTRO -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <div class="logo-icon small">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" fill="url(#g1)" stroke="#a78bfa" stroke-width="2"/>
+            <path d="M24 10 L30 20 L24 18 L18 20 Z" fill="#fff"/>
+            <circle cx="24" cy="28" r="8" fill="#1e1b4b" stroke="#c084fc" stroke-width="2"/>
+            <circle cx="24" cy="28" r="3.5" fill="#c084fc"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="48" y2="48">
+                <stop stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1>Cobbleverse Brasil</h1>
+        <p>Crie sua conta para continuar</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Entrar</button>
+        <button class="auth-tab" data-tab="register">Criar Conta</button>
+      </div>
+
+      <div class="auth-form active" id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="loginPassword" placeholder="Sua senha">
+        </div>
+        <button class="btn-primary full" id="doLogin">Entrar</button>
+        <p class="error-msg" id="loginError"></p>
+      </div>
+
+      <div class="auth-form" id="registerForm">
+        <div class="form-group">
+          <label>Nome de usuário</label>
+          <input type="text" id="regName" placeholder="Ex: ShadowTrainer">
+        </div>
+        <div class="form-group">
+          <label>Email (para recuperar conta)</label>
+          <input type="email" id="regEmail" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres">
+        </div>
+        <button class="btn-primary full" id="doRegister">Criar Conta</button>
+        <p class="error-msg" id="regError"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" fill="url(#g2)" stroke="#a78bfa" stroke-width="2"/>
+            <path d="M24 10 L30 20 L24 18 L18 20 Z" fill="#fff"/>
+            <circle cx="24" cy="28" r="8" fill="#1e1b4b" stroke="#c084fc" stroke-width="2"/>
+            <circle cx="24" cy="28" r="3.5" fill="#c084fc"/>
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="48" y2="48">
+                <stop stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1>Cobbleverse</h1>
+          <span>Brasil • Catálogo Oficial</span>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <div class="user-chip" id="userChip">
+          <span id="currentUserName">—</span>
+        </div>
+        <div class="gems-balance">
+          <span class="gem-icon">💎</span>
+          <span id="userGems">0</span>
+        </div>
+        <button class="btn-gems" id="buyGemsBtn">Comprar Gemas</button>
+        <button id="staffBtn" class="staff-btn" style="display:none;">Staff</button>
+        <button class="staff-btn" id="logoutUserBtn">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORIAS -->
+  <nav class="categories">
+    <div class="categories-inner">
+      <button class="cat-btn active" data-category="all"><span class="cat-count" id="count-all">0</span> Todas</button>
+      <button class="cat-btn" data-category="armaduras"><span class="cat-count" id="count-armaduras">0</span> Armaduras</button>
+      <button class="cat-btn" data-category="armas"><span class="cat-count" id="count-armas">0</span> Armas</button>
+      <button class="cat-btn" data-category="asas"><span class="cat-count" id="count-asas">0</span> Asas</button>
+      <button class="cat-btn" data-category="cosmeticos"><span class="cat-count" id="count-cosmeticos">0</span> Cosméticos</button>
+      <button class="cat-btn" data-category="pokemon"><span class="cat-count" id="count-pokemon">0</span> Pokémon</button>
+      <button class="cat-btn" data-category="especiais"><span class="cat-count" id="count-especiais">0</span> Especiais</button>
+    </div>
+  </nav>
+
+  <div class="search-wrapper">
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Buscar skin, arma, cosmético ou Pokémon...">
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="section-header">
+      <h2 id="sectionTitle">Todas as Skins</h2>
+      <span id="totalCount">0 itens</span>
+    </div>
+    <div class="grid" id="skinsGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-icon">✦</div>
+      <h3>Nenhuma skin encontrada</h3>
+      <p>Tente outra categoria ou termo de busca</p>
+    </div>
+  </main>
+
+  <!-- ==================== MODAIS ==================== -->
+
+  <!-- Comprar Gemas -->
+  <div class="modal-overlay" id="gemsModal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3>Comprar Gemas</h3>
+        <button class="close-btn" data-close="gemsModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Escolha um pacote. Depois de pagar, clique em “Já paguei” e o staff libera as gemas.</p>
+        <div class="gems-row" id="gemsPacks"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela de Pagamento -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>Finalizar Pagamento</h3>
+        <button class="close-btn" data-close="paymentModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="payment-summary">
+          <div>
+            <span class="label">Você está comprando</span>
+            <strong id="payGemsAmount">0</strong> gemas
+          </div>
+          <div>
+            <span class="label">Valor</span>
+            <strong id="payPrice">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div class="payment-methods">
+          <button class="pay-method active" data-method="pix">PIX</button>
+          <button class="pay-method" data-method="card">Cartão</button>
+          <button class="pay-method" data-method="paypal">PayPal</button>
+        </div>
+
+        <div class="pay-content active" id="pixContent">
+          <div class="pix-box">
+            <div id="qrcode" class="qrcode-wrap"></div>
+            <div class="pix-info">
+              <p>Chave PIX (Telefone)</p>
+              <div class="pix-key-row">
+                <code id="pixKey">71991040271</code>
+                <button class="btn-copy" id="copyPixBtn">Copiar</button>
+              </div>
+              <p class="pix-hint">Abra o app do banco → PIX → Copia e Cola ou leia o QR Code</p>
+              <p class="pix-hint">Depois de pagar, clique no botão abaixo.</p>
+            </div>
+          </div>
+          <button class="btn-primary full" id="confirmPixBtn">Já paguei — Aguardar liberação</button>
+        </div>
+
+        <div class="pay-content" id="cardContent">
+          <div class="form-group">
+            <label>Número do cartão</label>
+            <input type="text" placeholder="ACCT-000003" maxlength="19">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Validade</label>
+              <input type="text" placeholder="MM/AA">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="123" maxlength="4">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Nome no cartão</label>
+            <input type="text" placeholder="Como está no cartão">
+          </div>
+          <button class="btn-primary full" id="confirmCardBtn">Pagar com Cartão</button>
+          <p class="pay-note">Após o pagamento o staff libera as gemas.</p>
+        </div>
+
+        <div class="pay-content" id="paypalContent">
+          <div class="paypal-box">
+            <p>Você será redirecionado para o PayPal.</p>
+            <button class="btn-primary full" id="confirmPaypalBtn">Continuar com PayPal</button>
+            <p class="pay-note">Após o pagamento o staff libera as gemas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detalhe da Skin -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal modal-detail">
+      <button class="close-btn absolute" data-close="detailModal">×</button>
+      <div class="detail-image">
+        <img id="detailImg" src="" alt="">
+        <div class="detail-badge">3D</div>
+      </div>
+      <div class="detail-info">
+        <div class="detail-category" id="detailCategory"></div>
+        <h2 id="detailName"></h2>
+        <p id="detailDesc" class="detail-desc"></p>
+        <div class="detail-price">
+          <span class="gem-icon">💎</span>
+          <span id="detailPrice"></span>
+          <span class="price-label">gemas</span>
+        </div>
+        <div class="detail-actions" id="detailActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Adicionar / Editar Skin -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="addModalTitle">Adicionar Nova Skin</h3>
+        <button class="close-btn" data-close="addModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome da Skin *</label>
+            <input type="text" id="skinName" placeholder="Ex: Cajado do Necromante">
+          </div>
+          <div class="form-group">
+            <label>Categoria *</label>
+            <select id="skinCategory">
+              <option value="armaduras">Armaduras</option>
+              <option value="armas">Armas</option>
+              <option value="asas">Asas</option>
+              <option value="cosmeticos">Cosméticos</option>
+              <option value="pokemon">Pokémon</option>
+              <option value="especiais">Especiais</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CAMPO DE IMAGEM MELHORADO -->
+        <div class="form-group">
+          <label>Imagem da Skin *</label>
+          
+          <div class="image-upload-area">
+            <input type="file" id="skinImageFile" accept="image/*" style="display: none;">
+            
+            <button type="button" class="btn-upload" id="uploadBtn">
+              📁 Escolher imagem do computador
+            </button>
+            
+            <div class="ou">ou</div>
+            
+            <input type="url" id="skinImage" placeholder="Cole o link da imagem aqui (Imgur, Discord...)">
+          </div>
+          
+          <div class="image-preview" id="imagePreview">
+            <span>Nenhuma imagem selecionada</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preço em Gemas *</label>
+            <div class="price-input">
+              <span class="gem-icon">💎</span>
+              <input type="number" id="skinPrice" placeholder="500" min="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Descrição</label>
+            <input type="text" id="skinDesc" placeholder="Serve em: ...">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-secondary" data-close="addModal">Cancelar</button>
+          <button class="btn-primary" id="saveSkin">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Staff -->
+  <div class="modal-overlay" id="staffLoginModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Staff Login</h3>
+        <button class="close-btn" data-close="staffLoginModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Senha Staff</label>
+          <input type="password" id="staffPassword" placeholder="Senha de staff">
+        </div>
+        <button class="btn-primary full" id="staffLoginSubmit">Entrar como Staff</button>
+        <p class="error-msg" id="staffLoginError"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAINEL STAFF -->
+  <div class="modal-overlay" id="staffPanelModal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3>Painel Staff</h3>
+        <button class="close-btn" data-close="staffPanelModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="staff-tabs">
+          <button class="staff-tab active" data-stab="orders">Pedidos Pendentes</button>
+          <button class="staff-tab" data-stab="accounts">Contas dos Jogadores</button>
+          <button class="staff-tab" data-stab="skins">Gerenciar Skins</button>
+        </div>
+
+        <div class="staff-content active" id="ordersTab">
+          <div class="orders-list" id="ordersList"></div>
+        </div>
+
+        <div class="staff-content" id="accountsTab">
+          <div class="search-box staff-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="accountSearch" placeholder="Procurar por nome ou email...">
+          </div>
+          <div class="accounts-list" id="accountsList"></div>
+        </div>
+
+        <div class="staff-content" id="skinsTab">
+          <button class="btn-primary" id="openAddFromStaff" style="margin-bottom:16px;">+ Adicionar Skin</button>
+          <p class="modal-desc">Enquanto estiver logado como Staff, os botões de editar e excluir aparecem nos cards do catálogo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
